@@ -18,10 +18,10 @@ const securityMiddleware = [
     crossOriginEmbedderPolicy: false,
   }),
 
-  express.json({ limit: "10kb" }),
+  express.json({ limit: "15mb" }),
   express.urlencoded({
     extended: true,
-    limit: "10kb",
+    limit: "15mb",
   }),
 
   cookieParser(),
