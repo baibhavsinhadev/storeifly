@@ -5,7 +5,14 @@ import { prisma } from "../configs/prisma.js";
 import { NextFunction, Response } from "express";
 
 const NEON_AUTH_JWKS_URL = process.env.NEON_AUTH_JWKS_URL;
+if (!NEON_AUTH_JWKS_URL) {
+  throw new Error("NEON_AUTH_JWKS_URL is not given");
+}
+
 const NEON_AUTH_BASE_URL = process.env.NEON_AUTH_BASE_URL;
+if (!NEON_AUTH_BASE_URL) {
+  throw new Error("NEON_AUTH_BASE_URL is not given");
+}
 
 let neonJWKS: ReturnType<typeof createRemoteJWKSet> | null = null;
 let neonIssuer = "";
@@ -57,11 +64,7 @@ export const verifyAuthToken = async (
 
     let role: "admin" | "merchant" | "customer" = "customer";
 
-    if (
-      user?.role === "admin" ||
-      payload.role === "admin" ||
-      effectiveEmail.includes("admin@")
-    ) {
+    if (user?.role === "admin" || payload.role === "admin") {
       role = "admin";
     } else if (
       store ||
@@ -132,7 +135,7 @@ export const optionalAuth = async (
   next();
 };
 
-export const requireRole = async (
+export const requireRole = (
   roles: Array<"admin" | "merchant" | "customer">,
 ) => {
   return (
