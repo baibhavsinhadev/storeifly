@@ -23,6 +23,13 @@ import createProduct from "./products/createProduct.controller.js";
 import updateProduct from "./products/updateProduct.controller.js";
 import deleteProduct from "./products/deleteProduct.controller.js";
 
+// Order Controllers
+import createOrder from "./order/createOrder.controller.js";
+import getMerchantOrders from "./order/getMerchantOrders.controller.js";
+import updateOrderStatus from "./order/updateOrderStatus.controller.js";
+import getCustomerOrders from "./order/getCustomerOrders.controller.js";
+import getOrderReciept from "./order/getOrderReceipt.controller.js";
+
 export const categoriesControllers = {
   getCategories,
   createCategory,
@@ -50,4 +57,12 @@ export const productControllers = {
   createProduct,
   updateProduct,
   deleteProduct,
+};
+
+export const orderControllers = {
+  createOrder,
+  getMerchantOrders,
+  updateOrderStatus,
+  getCustomerOrders,
+  getOrderReciept,
 };
