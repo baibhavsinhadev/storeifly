@@ -30,6 +30,10 @@ import updateOrderStatus from "./order/updateOrderStatus.controller.js";
 import getCustomerOrders from "./order/getCustomerOrders.controller.js";
 import getOrderReciept from "./order/getOrderReceipt.controller.js";
 
+// Analytics Controllers
+import getMerchantAnalytics from "./analytics/getMerchantAnalytics.controller.js";
+import getPlatformAnalytics from "./analytics/getPlatformAnalytics.controller.js";
+
 export const categoriesControllers = {
   getCategories,
   createCategory,
@@ -65,4 +69,9 @@ export const orderControllers = {
   updateOrderStatus,
   getCustomerOrders,
   getOrderReciept,
+};
+
+export const analyticsControllers = {
+  getMerchantAnalytics,
+  getPlatformAnalytics,
 };
