@@ -18,6 +18,11 @@ import getAllStores from "./store/getAllStores.controller.js";
 import getAllMerchants from "./store/getAllMerchants.controller.js";
 import toggleStoreStatus from "./store/toggleStoreStatus.controller.js";
 
+// Product Controllers
+import createProduct from "./products/createProduct.controller.js";
+import updateProduct from "./products/updateProduct.controller.js";
+import deleteProduct from "./products/deleteProduct.controller.js";
+
 export const categoriesControllers = {
   getCategories,
   createCategory,
@@ -39,4 +44,10 @@ export const storeControllers = {
   getAllStores,
   getAllMerchants,
   toggleStoreStatus,
+};
+
+export const productControllers = {
+  createProduct,
+  updateProduct,
+  deleteProduct,
 };
