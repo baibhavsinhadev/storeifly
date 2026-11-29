@@ -9,6 +9,15 @@ import uploadMultiple from "./upload/uploadMultiple.controller.js";
 import aiTransform from "./upload/aiTransform.controller.js";
 import aiOnModel from "./upload/aiOnModel.controller.js";
 
+// Store Controllers
+import createStore from "./store/createStore.controller.js";
+import getMyStore from "./store/getMyStore.controller.js";
+import onboardMerchant from "./store/onboardMerchant.controller.js";
+import updateMyStore from "./store/updateMyStore.controller.js";
+import getAllStores from "./store/getAllStores.controller.js";
+import getAllMerchants from "./store/getAllMerchants.controller.js";
+import toggleStoreStatus from "./store/toggleStoreStatus.controller.js";
+
 export const categoriesControllers = {
   getCategories,
   createCategory,
@@ -20,4 +29,14 @@ export const uploadControllers = {
   uploadMultiple,
   aiTransform,
   aiOnModel,
+};
+
+export const storeControllers = {
+  createStore,
+  getMyStore,
+  onboardMerchant,
+  updateMyStore,
+  getAllStores,
+  getAllMerchants,
+  toggleStoreStatus,
 };
