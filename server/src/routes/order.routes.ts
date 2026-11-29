@@ -6,32 +6,20 @@ import {
   requireRole,
 } from "../middlewares/auth.middleware.js";
 
-const orderRouter = Router();
+const router = Router();
 
-// Public checkout & receipts
-orderRouter.post("/checkout", optionalAuth, orderControllers.createOrder);
-orderRouter.get("/receipt/:orderIdentifier", orderControllers.getOrderReciept);
+router.post("/checkout", optionalAuth, orderControllers.createOrder);
+router.get("/receipt/:orderIdentifier", orderControllers.getOrderReciept);
 
-// Customer order history
-orderRouter.get(
+router.get(
   "/customer/my-orders",
   requireAuth,
   orderControllers.getCustomerOrders,
 );
 
-// Merchant orders
-orderRouter.get(
-  "/merchant",
-  requireAuth,
-  requireRole(["merchant"]),
-  orderControllers.getMerchantOrders,
-);
+router.use("/merchant", requireAuth, requireRole(["merchant"]));
 
-orderRouter.patch(
-  "/merchant/:id/status",
-  requireAuth,
-  requireRole(["merchant"]),
-  orderControllers.updateOrderStatus,
-);
+router.get("/merchant", orderControllers.getMerchantOrders);
+router.patch("/merchant/:id/status", orderControllers.updateOrderStatus);
 
-export default orderRouter;
+export default router;

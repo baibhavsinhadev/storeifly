@@ -2,24 +2,22 @@ import { Router } from "express";
 import { requireAuth, requireRole } from "../middlewares/auth.middleware.js";
 import { categoriesControllers } from "../controllers/index.js";
 
-const categoryRouter = Router();
+const router = Router();
 
-// Public / customer can view categories
-categoryRouter.get("/", categoriesControllers.getCategories);
+router.get("/", categoriesControllers.getCategories);
 
-// Merchant can manage categories
-categoryRouter.post(
+router.post(
   "/",
   requireAuth,
   requireRole(["merchant"]),
   categoriesControllers.createCategory,
 );
 
-categoryRouter.delete(
+router.delete(
   "/:id",
   requireAuth,
   requireRole(["merchant"]),
   categoriesControllers.deleteCategory,
 );
 
-export default categoryRouter;
+export default router;

@@ -2,13 +2,12 @@ import { Router } from "express";
 import { requireAuth, requireRole } from "../middlewares/auth.middleware.js";
 import { productControllers } from "../controllers/index.js";
 
-const productRouter = Router();
+const router = Router();
 
-// Protected store management routes
-productRouter.use(requireAuth, requireRole(["merchant"]));
+router.use(requireAuth, requireRole(["merchant"]));
 
-productRouter.post("/", productControllers.createProduct);
-productRouter.patch("/:id", productControllers.updateProduct);
-productRouter.delete("/:id", productControllers.deleteProduct);
+router.post("/", productControllers.createProduct);
+router.patch("/:id", productControllers.updateProduct);
+router.delete("/:id", productControllers.deleteProduct);
 
-export default productRouter;
+export default router;

@@ -5,7 +5,7 @@ import uploadRouter from "./upload.routes.js";
 import storeRouter from "./store.routes.js";
 import productRouter from "./product.routes.js";
 import orderRouter from "./order.routes.js";
-import analyticsRouter from "./analyics.routes.js";
+import analyticsRouter from "./analytics.routes.js";
 
 const router = Router();
 

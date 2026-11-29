@@ -2,38 +2,27 @@ import { Router } from "express";
 import { requireAuth, requireRole } from "../middlewares/auth.middleware.js";
 import { storeControllers } from "../controllers/index.js";
 
-const storeRouter = Router();
+const router = Router();
 
-// Merchant Routes
-storeRouter.post("/", requireAuth, storeControllers.createStore);
-storeRouter.get("/me", requireAuth, storeControllers.getMyStore);
-storeRouter.put("/me", requireAuth, storeControllers.updateMyStore);
-storeRouter.post(
-  "/onboard-merchant",
-  requireAuth,
-  storeControllers.onboardMerchant,
-);
+router.use(requireAuth);
 
-// Platform Admin Routes
-storeRouter.get(
-  "/admin/all",
-  requireAuth,
-  requireRole(["admin"]),
-  storeControllers.getAllStores,
-);
+router.post("/", requireRole(["merchant"]), storeControllers.createStore);
+router.get("/me", requireRole(["merchant"]), storeControllers.getMyStore);
+router.put("/me", requireRole(["merchant"]), storeControllers.updateMyStore);
+router.post("/onboard-merchant", storeControllers.onboardMerchant);
 
-storeRouter.get(
+router.get("/admin/all", requireRole(["admin"]), storeControllers.getAllStores);
+
+router.get(
   "/admin/merchants",
-  requireAuth,
   requireRole(["admin"]),
   storeControllers.getAllMerchants,
 );
 
-storeRouter.patch(
+router.patch(
   "/admin/:storeId/status",
-  requireAuth,
   requireRole(["admin"]),
   storeControllers.toggleStoreStatus,
 );
 
-export default storeRouter;
+export default router;
